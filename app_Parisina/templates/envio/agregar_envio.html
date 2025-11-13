@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-header-accent">
+    <h5 class="mb-0">Agregar Envío</h5>
+  </div>
+  <div class="card-body">
+    <form method="post">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Pedido</label>
+          <select name="pedido" class="form-select" required>
+            <option value="">-- Seleccionar Pedido --</option>
+            {% for ped in pedidos %}
+              <option value="{{ ped.pk }}">#{{ ped.id }} - {{ ped.cliente.nombre }} {{ ped.cliente.apellido }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Empresa de envío</label>
+          <input name="empresa_envio" class="form-control" placeholder="Empresa transportista">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Dirección envío</label>
+          <input name="direccion_envio" class="form-control">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Ciudad</label>
+          <input name="ciudad_envio" class="form-control">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">País</label>
+          <input name="pais_envio" class="form-control">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Fecha envío</label>
+          <input name="fecha_envio" type="date" class="form-control">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Estado envío</label>
+          <input name="estado_envio" class="form-control" value="En preparación">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Costo envío</label>
+          <input name="costo_envio" class="form-control" placeholder="0.00">
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <button class="btn btn-primary">Guardar envío</button>
+        <a href="{% url 'ver_envio' %}" class="btn btn-outline-secondary">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

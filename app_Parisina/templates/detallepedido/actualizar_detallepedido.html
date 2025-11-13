@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-header-accent">
+    <h5 class="mb-0">Actualizar Detalle de Pedido</h5>
+  </div>
+  <div class="card-body">
+    <form method="post" action="{% url 'actualizar_detallepedido' detalle.id %}">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Pedido</label>
+          <select name="pedido" class="form-select">
+            {% for ped in pedidos %}
+              <option value="{{ ped.pk }}" {% if detalle.pedido.pk == ped.pk %}selected{% endif %}>#{{ ped.id }} - {{ ped.cliente.nombre }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Producto</label>
+          <select name="producto" class="form-select">
+            {% for prod in productos %}
+              <option value="{{ prod.pk }}" {% if detalle.producto.pk == prod.pk %}selected{% endif %}>{{ prod.nombre }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Cantidad</label>
+          <input name="cantidad" type="number" min="1" class="form-control" value="{{ detalle.cantidad }}">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Precio unitario</label>
+          <input name="precio_unitario" class="form-control" value="{{ detalle.precio_unitario }}">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Descuento</label>
+          <input name="descuento" class="form-control" value="{{ detalle.descuento }}">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Impuesto</label>
+          <input name="impuesto" class="form-control" value="{{ detalle.impuesto }}">
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <button class="btn btn-primary">Guardar cambios</button>
+        <a href="{% url 'ver_detallepedido' %}" class="btn btn-outline-secondary">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

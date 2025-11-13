@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-header-accent">
+    <h5 class="mb-0">Agregar Detalle de Pedido</h5>
+  </div>
+  <div class="card-body">
+    <form method="post">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Pedido</label>
+          <select name="pedido" class="form-select" required>
+            <option value="">-- Seleccionar pedido --</option>
+            {% for ped in pedidos %}
+              <option value="{{ ped.pk }}">#{{ ped.id }} - {{ ped.cliente.nombre }} {{ ped.cliente.apellido }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Producto</label>
+          <select name="producto" class="form-select" required>
+            <option value="">-- Seleccionar producto --</option>
+            {% for prod in productos %}
+              <option value="{{ prod.pk }}">{{ prod.nombre }} ({{ prod.categoria }})</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Cantidad</label>
+          <input name="cantidad" type="number" min="1" class="form-control" value="1">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Precio unitario</label>
+          <input name="precio_unitario" class="form-control" placeholder="0.00">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Descuento</label>
+          <input name="descuento" class="form-control" value="0.00">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Impuesto</label>
+          <input name="impuesto" class="form-control" value="0.00">
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <button class="btn btn-primary">Guardar detalle</button>
+        <a href="{% url 'ver_detallepedido' %}" class="btn btn-outline-secondary">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

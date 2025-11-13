@@ -1,0 +1,84 @@
+{# app_Parisina/templates/navbar.html - partial para incluir en base.html #}
+<nav class="navbar navbar-expand-lg navbar-dark" style="background:#111; border-bottom:4px solid #C8102E;">
+  <div class="container">
+    <!-- LOGO inline (SVG) + TÍTULO -->
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'inicio_parisina' %}">
+      <span style="width:36px;height:36px;display:inline-block;">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" width="36" height="36" role="img" aria-label="Logo Parisina">
+          <circle cx="32" cy="32" r="32" fill="#111111"/>
+          <path d="M20 44 L20 18 L36 18 C42 18 46 22 46 28 C46 34 42 38 36 38 L28 38 L28 44 Z" fill="#C8102E"/>
+          <rect x="40" y="12" width="6" height="6" rx="1" fill="#F7E300" />
+        </svg>
+      </span>
+      <span style="color:#F7E300; font-weight:800;">Sistema de Administración Parisina</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navmenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+
+        <li class="nav-item me-2">
+          <a class="nav-link" href="{% url 'inicio_parisina' %}"><i class="bi bi-house-door-fill"></i> Inicio</a>
+        </li>
+
+        <!-- CLIENTE -->
+        <li class="nav-item dropdown me-2">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"> <i class="bi bi-people-fill"></i> Cliente</a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{% url 'agregar_cliente' %}">Agregar Cliente</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_cliente' %}">Ver Clientes</a></li>
+          </ul>
+        </li>
+
+        <!-- PROVEEDOR -->
+        <li class="nav-item dropdown me-2">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-truck"></i> Proveedor</a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{% url 'agregar_proveedor' %}">Agregar Proveedor</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_proveedor' %}">Ver Proveedores</a></li>
+          </ul>
+        </li>
+
+        <!-- PRODUCTO -->
+        <li class="nav-item dropdown me-2">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-box-seam"></i> Producto</a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{% url 'agregar_producto' %}">Agregar Producto</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_producto' %}">Ver Productos</a></li>
+          </ul>
+        </li>
+
+        <!-- PEDIDO -->
+        <li class="nav-item dropdown me-2">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-bag-check"></i> Pedido</a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{% url 'agregar_pedido' %}">Agregar Pedido</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_pedido' %}">Ver Pedidos</a></li>
+          </ul>
+        </li>
+
+        <!-- DETALLEPEDIDO -->
+        <li class="nav-item dropdown me-2">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-list-check"></i> Detalle Pedido</a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{% url 'agregar_detallepedido' %}">Agregar Detalle</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_detallepedido' %}">Ver Detalles</a></li>
+          </ul>
+        </li>
+
+        <!-- ENVIO -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-truck-flatbed"></i> Envío</a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{% url 'agregar_envio' %}">Agregar Envío</a></li>
+            <li><a class="dropdown-item" href="{% url 'ver_envio' %}">Ver Envíos</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
